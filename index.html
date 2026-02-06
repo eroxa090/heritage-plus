@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Pulse | Pro Edition</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #020617; color: white; font-family: system-ui, sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .scan-line { height: 3px; background: #3b82f6; position: absolute; width: 100%; top: 0; animation: scan 2s linear infinite; z-index: 20; }
+        @keyframes scan { from { top: 0; } to { top: 100%; } }
+        model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+    </style>
+</head>
+<body>
+
+    <nav class="p-6 border-b border-slate-800 flex justify-between items-center bg-slate-950/50 sticky top-0 z-50">
+        <h1 class="text-2xl font-bold tracking-tighter text-blue-500 italic">HERITAGE <span class="text-white">PULSE</span></h1>
+        <div class="space-x-4">
+            <button onclick="alert('Загрузка протоколов безопасности... Объект под защитой DAO.')" class="glass px-4 py-2 rounded-lg text-sm hover:bg-white/5 transition">Протоколы защиты</button>
+            <button id="wallet-btn" onclick="connectWallet()" class="bg-blue-600 hover:bg-blue-500 px-6 py-2 rounded-lg font-medium transition shadow-lg shadow-blue-500/20">Connect Wallet</button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <section class="space-y-4">
+            <h2 class="text-sm font-uppercase tracking-widest text-slate-500 font-bold uppercase">Цифровой двойник (Lidar Scan)</h2>
+            <div class="glass rounded-3xl overflow-hidden h-[550px] relative border-blue-500/20 border-2">
+                <model-viewer 
+                    src="model.glb" 
+                    ar ar-modes="webxr scene-viewer quick-look" 
+                    camera-controls 
+                    auto-rotate
+                    shadow-intensity="2" 
+                    environment-image="neutral"
+                    exposure="1">
+                    <div class="absolute bottom-6 left-6 glass px-4 py-2 rounded-2xl text-[10px] text-blue-400 font-mono">
+                        ID: HP-TEMPLE-PSX | FPS: 60 | СТАТУС: ONLINE
+                    </div>
+                </model-viewer>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <h2 class="text-sm font-uppercase tracking-widest text-slate-500 font-bold uppercase">Guardian AI: Диагностика</h2>
+            
+            <div class="glass p-8 rounded-3xl border-dashed border-2 border-blue-500/30 relative min-h-[300px] flex flex-col justify-center items-center">
+                <div id="scan-animation" class="hidden absolute inset-0 pointer-events-none">
+                    <div class="scan-line shadow-[0_0_15px_rgba(59,130,246,0.8)]"></div>
+                </div>
+                
+                <div id="upload-ui" class="text-center">
+                    <div class="mb-4 text-blue-500 opacity-50">
+                        <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <p class="text-slate-400 mb-6 px-4">Загрузите свежее фото трещины для моментального анализа повреждений</p>
+                    <input type="file" id="file-input" class="hidden" accept="image/*">
+                    <button onclick="document.getElementById('file-input').click()" class="bg-white text-black px-8 py-3 rounded-xl font-bold hover:scale-105 transition active:scale-95">
+                        Начать сканирование
+                    </button>
+                </div>
+
+                <div id="result-ui" class="hidden w-full space-y-6 animate-pulse">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-green-400 font-bold text-lg tracking-widest">АНАЛИЗ ЗАВЕРШЕН</h3>
+                        <span class="text-[10px] bg-green-500/20 text-green-400 px-2 py-1 rounded">VERIFIED</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-900/80 p-5 rounded-2xl border border-white/5">
+                            <p class="text-[10px] text-slate-500 uppercase mb-1">Деградация фасада</p>
+                            <p id="deg-val" class="text-3xl font-mono text-red-500 font-bold">0.0%</p>
+                        </div>
+                        <div class="bg-slate-900/80 p-5 rounded-2xl border border-white/5">
+                            <p class="text-[10px] text-slate-500 uppercase mb-1">Риск обрушения</p>
+                            <p id="risk-val" class="text-3xl font-mono text-yellow-500 font-bold italic">WAIT</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed border-l-2 border-blue-500 pl-4">
+                        ИИ обнаружил глубокое структурное разрушение. Рекомендуется немедленная консервация через протокол ERC-721.
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass p-8 rounded-3xl border border-white/5">
+                <h2 class="text-lg font-bold mb-6 flex justify-between items-center">
+                    Фонд восстановления (DAO) 
+                    <span class="text-[10px] text-blue-500 underline uppercase tracking-tighter cursor-pointer">Whitepaper</span>
+                </h2>
+                <div class="w-full bg-slate-900 h-3 rounded-full mb-3 overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-600 to-cyan-400 h-full rounded-full" style="width: 65%"></div>
+                </div>
+                <div class="flex justify-between text-[11px] text-slate-400 font-mono mb-8">
+                    <span>Собрано: 6.52 ETH</span>
+                    <span>Цель: 10.00 ETH</span>
+                </div>
+                <button onclick="buyNFT()" class="w-full py-4 bg-transparent border-2 border-blue-500/50 text-blue-400 rounded-2xl hover:bg-blue-500 hover:text-white transition-all font-black uppercase tracking-widest">
+                    Купить NFT-кирпич (0.01 ETH)
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Функция подключения кошелька
+        function connectWallet() {
+            const btn = document.getElementById('wallet-btn');
+            btn.innerText = "0x71C...4f31 (Polygon)";
+            btn.classList.replace('bg-blue-600', 'bg-green-600');
+            alert("Web3 Auth: Кошелек подключен. Доступ к управлению DAO разрешен.");
+        }
+
+        // Логика покупки NFT
+        function buyNFT() {
+            const qty = prompt("Сколько долей объекта вы хотите приобрести?", "1");
+            if(qty) {
+                alert(`Подтвердите транзакцию в MetaMask на сумму ${qty * 0.01} ETH`);
+                setTimeout(() => alert("Успешно! Вы стали хранителем объекта."), 2000);
+            }
+        }
+
+        // Логика AI сканера
+        const fileInput = document.getElementById('file-input');
+        const uploadUI = document.getElementById('upload-ui');
+        const resultUI = document.getElementById('result-ui');
+        const scanAnim = document.getElementById('scan-animation');
+
+        fileInput.addEventListener('change', () => {
+            uploadUI.classList.add('hidden');
+            scanAnim.classList.remove('hidden');
+            
+            // Имитация "умного" анализа
+            setTimeout(() => {
+                scanAnim.classList.add('hidden');
+                resultUI.classList.remove('hidden');
+                
+                // Рандомизируем данные, чтобы не было всегда 12.4
+                const degradation = (Math.random() * (45 - 10) + 10).toFixed(1);
+                document.getElementById('deg-val').innerText = degradation + "%";
+                document.getElementById('risk-val').innerText = degradation > 30 ? "ВЫСОКИЙ" : "СРЕДНИЙ";
+                document.getElementById('risk-val').style.color = degradation > 30 ? "#ef4444" : "#eab308";
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
